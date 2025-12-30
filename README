@@ -1,1 +1,29 @@
-init
+# Intel x86-64 Yocto A/B System
+
+This project provides a reproducible Yocto-based Linux distribution for Intel hardware, featuring **Atomic A/B updates** via the Mender.io framework. This ensures that the system remains bootable even if an update is interrupted or corrupted.
+
+
+
+---
+
+## 🛠 Prerequisites
+
+Ensure your build host (Ubuntu 24.04 recommended) has at least **100GB of disk space** and the necessary build dependencies.
+
+### 1. Install System Dependencies
+```bash
+sudo apt update
+sudo apt install -y gawk wget git diffstat unzip texinfo gcc-multilib \
+     build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
+     xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa \
+     libsdl1.2-dev pylint xterm python3-subunit mesa-common-dev zstd liblz4-tool
+
+### 2. Install Kas
+```bash
+pip install kas
+
+## Run the build
+```bash
+kas build --update kas/mender-intel.yml
+
+## Installing the Image
