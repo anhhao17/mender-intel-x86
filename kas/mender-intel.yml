@@ -1,0 +1,49 @@
+header:
+  version: 14
+
+machine: intel-corei7-64
+distro: poky
+target: core-image-minimal
+
+repos:
+  poky:
+    url: "https://git.yoctoproject.org/git/poky"
+    branch: scarthgap
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-intel:
+    url: "https://git.yoctoproject.org/git/meta-intel"
+    branch: scarthgap
+
+  meta-openembedded:
+    url: "https://github.com/openembedded/meta-openembedded"
+    branch: scarthgap
+    layers:
+      meta-oe:
+      meta-python:
+
+  meta-mender:
+    url: "https://github.com/mendersoftware/meta-mender"
+    branch: scarthgap
+    layers:
+      meta-mender-core:
+
+local_conf_header:
+  mender-setup: |
+    INHERIT += "mender-full"
+    
+    MENDER_FEATURES_ENABLE:append = " mender-grub mender-image-uefi"
+    MENDER_FEATURES_DISABLE:append = " mender-uboot mender-image-sd"
+    
+    MENDER_STORAGE_DEVICE = "/dev/sda"
+    
+    MENDER_ARTIFACT_NAME = "release-v1"
+
+    INIT_MANAGER = "systemd"
+
+  intel-tweaks: |
+    # Make sure we have a UEFI image output
+    IMAGE_FSTYPES = "uefiimg mender"
